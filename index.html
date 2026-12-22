@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 3: La Forma de los Actos Jurídicos | Módulo 6</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Cinzel, Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #1e293b;
+        }
+
+        .font-serif-title { font-family: 'Cinzel', serif; }
+        .font-academic { font-family: 'Merriweather', Georgia, serif; }
+
+        /* Contenedor Principal 16:9 sobre Blanco Puro */
+        #presentation-wrapper {
+            width: 98%;
+            max-width: 1380px;
+            aspect-ratio: 16 / 9;
+            max-height: 90vh;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .presentation-zone { cursor: none !important; background-color: #ffffff; }
+        .presentation-zone section { background-color: #ffffff !important; }
+
+        /* Transición de Diapositivas (carátula estática y sobria) */
+        .slide {
+            display: none;
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .slide.cover-static.active {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: translateX(14px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Entradas escalonadas */
+        .slide.active .anim-item {
+            opacity: 0;
+            animation: riseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .slide.active .delay-1 { animation-delay: 0.05s; }
+        .slide.active .delay-2 { animation-delay: 0.13s; }
+        .slide.active .delay-3 { animation-delay: 0.21s; }
+
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Flujos SVG animados */
+        @keyframes flowDash {
+            to { stroke-dashoffset: -28; }
+        }
+        .flow-line {
+            stroke-dasharray: 6 5;
+            animation: flowDash 1.2s linear infinite;
+        }
+        .flow-line-fast {
+            stroke-dasharray: 5 4;
+            animation: flowDash 0.85s linear infinite;
+        }
+
+        /* Pulso suave en anillos de núcleos */
+        @keyframes corePulse {
+            0%, 100% { transform: scale(1); opacity: 0.55; }
+            50% { transform: scale(1.06); opacity: 0.9; }
+        }
+        .core-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: corePulse 2.8s ease-in-out infinite;
+        }
+
+        /* Resalte interactivo en nodos SVG */
+        .hub-node {
+            transition: filter 0.2s ease, transform 0.2s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .hub-node:hover {
+            filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.12));
+        }
+
+        /* Pregunta Detonante */
+        .debate-ribbon {
+            background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+            border-left: 4px solid #b45309;
+            color: #78350f;
+            padding: 0.4rem 0.85rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        /* Paleta Pastel Limpia */
+        .pastel-sky    { background-color: #eef7fd; border-color: #bae6fd; }
+        .pastel-teal   { background-color: #ecf9f8; border-color: #99f6e4; }
+        .pastel-mint   { background-color: #edf9f2; border-color: #bbf7d0; }
+        .pastel-sand   { background-color: #fef9e8; border-color: #fde68a; }
+        .pastel-coral  { background-color: #fff1f2; border-color: #fecdd3; }
+        .pastel-indigo { background-color: #f1f5fe; border-color: #c7d2fe; }
+        .pastel-violet { background-color: #f7f2fe; border-color: #e9d5ff; }
+
+        /* Puntero Láser Rojo */
+        #laser-pointer {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.72), 0 0 24px 9px rgba(239, 68, 68, 0.35);
+            transition: opacity 0.12s ease;
+            opacity: 0;
+        }
+
+        /* Exportación a PDF */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            body, html { height: auto !important; overflow: visible !important; background-color: #ffffff !important; }
+            header, #controls-bar, #laser-pointer { display: none !important; }
+            #presentation-wrapper {
+                width: 100% !important; max-width: none !important; height: auto !important; max-height: none !important;
+                aspect-ratio: auto !important; box-shadow: none !important; border: none !important; border-radius: 0 !important;
+            }
+            main { height: auto !important; overflow: visible !important; display: block !important; }
+            .slide {
+                display: flex !important; opacity: 1 !important; transform: none !important; animation: none !important;
+                height: 100vh !important; page-break-after: always; break-after: page; page-break-inside: avoid;
+            }
+            .anim-item { opacity: 1 !important; animation: none !important; }
+            .flow-line, .flow-line-fast, .core-ring { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-wrapper">
+        <!-- Puntero Láser -->
+        <div id="laser-pointer"></div>
+
+        <!-- Barra de Progreso Superior -->
+        <div class="w-full bg-slate-100 h-1.5 shrink-0 z-50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-900 via-teal-600 to-amber-600 transition-all duration-300 w-0"></div>
+        </div>
+
+        <!-- Encabezado Superior -->
+        <header class="w-full h-11 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between z-40 shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-amber-200 shadow-sm">
+                    <i data-lucide="file-signature" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-900 block font-serif-title leading-none">Módulo 6 · Clase 3</span>
+                    <span class="text-[9px] text-slate-500 hidden sm:inline">Maestría en Derecho Notarial, Registral e Inmobiliario</span>
+                </div>
+            </div>
+
+            <div id="top-slide-title" class="hidden lg:block text-[11px] text-slate-700 font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200 truncate max-w-md">
+                Carátula
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span id="slide-counter" class="text-[11px] font-bold text-slate-500 mr-1">1 / 8</span>
+                <button onclick="window.print()" title="Descargar como PDF" class="px-2 py-1 text-slate-600 hover:text-indigo-900 hover:bg-indigo-50 border border-slate-200 rounded-md transition-colors flex items-center gap-1">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span class="text-[10px] font-bold hidden sm:inline">PDF</span>
+                </button>
+                <button onclick="toggleFullscreen()" title="Pantalla Completa (F)" class="p-1.5 text-slate-600 hover:text-teal-800 hover:bg-slate-100 rounded-md transition-colors">
+                    <i data-lucide="maximize" class="w-3.5 h-3.5" id="fullscreen-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Escenario Principal -->
+        <main class="flex-1 relative w-full overflow-hidden presentation-zone" id="presentation-stage">
+
+            <!-- =========================================================
+                 DIAPOSITIVA 0: CARÁTULA LIMPIA Y ESTÁTICA
+            ========================================================== -->
+            <section class="slide cover-static active flex-col items-center justify-between p-0 relative" data-title="Carátula · La Forma de los Actos Jurídicos">
+                <div class="w-full h-2 bg-gradient-to-r from-indigo-950 via-teal-700 to-amber-600 shrink-0"></div>
+
+                <div class="flex-1 flex flex-col items-center justify-center w-full px-10 max-w-4xl text-center">
+                    <p class="text-[11px] font-bold tracking-[0.22em] text-slate-500 uppercase mb-4">
+                        Maestría en Derecho Notarial, Registral e Inmobiliario
+                    </p>
+
+                    <div class="w-16 h-0.5 bg-amber-600 mb-5"></div>
+
+                    <p class="text-xs sm:text-sm font-semibold tracking-[0.14em] text-teal-800 uppercase mb-3 font-serif-title">
+                        Módulo 6: Principios Fundamentales del Derecho Notarial, Fe Pública, Forma
+                    </p>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-[3.35rem] font-extrabold tracking-tight font-serif-title text-indigo-950 leading-tight mb-5">
+                        LA FORMA DE LOS<br>ACTOS JURÍDICOS
+                    </h1>
+
+                    <p class="text-sm sm:text-base font-academic italic text-slate-600 max-w-2xl mb-7">
+                        «La forma es el vehículo y la fe pública es el atributo que ese vehículo transporta.»
+                    </p>
+
+                    <div class="inline-flex flex-wrap items-center justify-center gap-4 px-5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700 font-medium">
+                        <span><strong class="text-indigo-950">Clase 3</strong> · Numerales 5 a 9 del contenido mínimo</span>
+                        <span class="text-slate-300">|</span>
+                        <span>Una hora y media</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="font-bold text-teal-900">M.Sc. Alberto Mercado Carrasco</span>
+                    </div>
+                </div>
+
+                <div class="w-full border-t border-slate-200 bg-slate-50 px-8 py-3 flex items-center justify-between text-xs text-slate-600 shrink-0">
+                    <span class="font-bold text-indigo-950 uppercase tracking-wider font-serif-title">Cochabamba, 2026</span>
+                    <span>Código Civil (DL 12760) · Ley 483 (mod. 915/1115) · Ley DD.RR. 1887 · DS 5143 (2024)</span>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 1: INTRODUCCIÓN · FLUJO CENTRAL DE LA PARADOJA
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="Introducción · La Paradoja Inmobiliaria">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-indigo-800 font-bold text-[10px] uppercase tracking-wider block">Introducción · Planteamiento en Escalera</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="compass" class="w-5 h-5 text-indigo-800"></i> LA PARADOJA BOLIVIANA: PROPIETARIO SIN NOTARIO, PERO VULNERABLE
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-indigo border px-2.5 py-0.5 rounded-full text-indigo-950">3 Funciones que la práctica confunde</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO RADIAL CENTRAL EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 285" class="w-full h-full max-h-[295px]">
+                            <!-- Líneas curvas animadas desde el núcleo central (490, 138) hacia los 3 polos + paradoja -->
+                            <!-- Hacia Arriba-Izq -->
+                            <path d="M 412 108 C 345 72, 330 62, 295 62" fill="none" stroke="#0284c7" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="300,57 290,62 300,67" fill="#0284c7"/>
+                            <!-- Hacia Abajo-Izq -->
+                            <path d="M 412 168 C 345 204, 330 214, 295 214" fill="none" stroke="#059669" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="300,209 290,214 300,219" fill="#059669"/>
+                            <!-- Hacia Arriba-Der -->
+                            <path d="M 568 108 C 635 72, 650 62, 685 62" fill="none" stroke="#d97706" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="680,57 690,62 680,67" fill="#d97706"/>
+                            <!-- Hacia Abajo-Der -->
+                            <path d="M 568 168 C 635 204, 650 214, 685 214" fill="none" stroke="#e11d48" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="680,209 690,214 680,219" fill="#e11d48"/>
+
+                            <!-- NÚCLEO CENTRAL -->
+                            <circle cx="490" cy="138" r="90" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="6 4" class="core-ring"/>
+                            <circle cx="490" cy="138" r="76" fill="#1e293b" stroke="#ffffff" stroke-width="3"/>
+                            <text x="490" y="112" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">PARADOJA CENTRAL</text>
+                            <text x="490" y="130" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Propietario sin</text>
+                            <text x="490" y="145" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">Notario (CC)</text>
+                            <text x="490" y="164" text-anchor="middle" font-size="8.5" fill="#99f6e4">...pero casi nadie</text>
+                            <text x="490" y="176" text-anchor="middle" font-size="8.5" fill="#99f6e4">se atreve a hacerlo</text>
+
+                            <!-- Nodo 1: Escena Cotidiana (Arriba-Izq) -->
+                            <g class="hub-node">
+                                <rect x="8" y="12" width="282" height="104" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="2"/>
+                                <text x="22" y="33" font-size="11" font-weight="800" fill="#0c4a6e">La Escena Cotidiana</text>
+                                <text x="22" y="51" font-size="9.4" fill="#334155">• Doc. privado + reconocimiento de firmas.</text>
+                                <text x="22" y="66" font-size="9.4" fill="#334155">• Paga, toma posesión, construye y tributa.</text>
+                                <text x="22" y="81" font-size="9.4" font-weight="700" fill="#0369a1">• Es propietario desde el acuerdo (CC),</text>
+                                <text x="22" y="96" font-size="9.4" fill="#334155">  pero puede perder todo ante un 2º comprador.</text>
+                            </g>
+
+                            <!-- Nodo 2: Función 1 - Existencia y Validez (Abajo-Izq) -->
+                            <g class="hub-node">
+                                <rect x="8" y="162" width="282" height="104" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                                <text x="22" y="183" font-size="11" font-weight="800" fill="#065f46">1. Forma para Existir y Valer</text>
+                                <text x="22" y="201" font-size="9.4" fill="#334155">• ¿Qué exige la ley para que el negocio</text>
+                                <text x="22" y="216" font-size="9.4" fill="#334155">  nazca válidamente entre las partes?</text>
+                                <text x="22" y="236" font-size="9.4" font-weight="700" fill="#047857">• Regla general: libertad de forma.</text>
+                                <text x="22" y="251" font-size="9.4" fill="#334155">• Excepción: solemnidad (Art. 491 CC).</text>
+                            </g>
+
+                            <!-- Nodo 3: Función 2 - Prueba (Arriba-Der) -->
+                            <g class="hub-node">
+                                <rect x="690" y="12" width="282" height="104" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="2"/>
+                                <text x="704" y="33" font-size="11" font-weight="800" fill="#92400e">2. Forma para Probar</text>
+                                <text x="704" y="51" font-size="9.4" fill="#334155">• Mira hacia adentro del acto.</text>
+                                <text x="704" y="66" font-size="9.4" fill="#334155">• Acredita lo convenido sin depender de</text>
+                                <text x="704" y="81" font-size="9.4" fill="#334155">  testigos ni presunciones.</text>
+                                <text x="704" y="98" font-size="9.4" font-weight="700" fill="#b45309">• Reconocimiento de firmas (Art. 1297 CC).</text>
+                            </g>
+
+                            <!-- Nodo 4: Función 3 - Oponibilidad (Abajo-Der) -->
+                            <g class="hub-node">
+                                <rect x="690" y="162" width="282" height="104" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                                <text x="704" y="183" font-size="11" font-weight="800" fill="#9f1239">3. Forma para Oponer a Terceros</text>
+                                <text x="704" y="201" font-size="9.4" fill="#334155">• Mira hacia afuera del acto.</text>
+                                <text x="704" y="216" font-size="9.4" fill="#334155">• Permite hacer valer el derecho frente a</text>
+                                <text x="704" y="231" font-size="9.4" fill="#334155">  quienes no participaron en el contrato.</text>
+                                <text x="704" y="250" font-size="9.4" font-weight="700" fill="#be123c">• Publicidad registral (Art. 1538 CC · DS 5143).</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Base Normativa de Trabajo -->
+                    <div class="anim-item delay-2 bg-slate-50 border border-slate-200 rounded-lg px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[9.5px] text-slate-700 shrink-0">
+                        <span><strong>Escalera de la sesión:</strong> 1. Concepto → 2. Funciones → 3. Exigencia legal → 4. Absolutos/Relativos → 5. Caso Don Mario.</span>
+                        <span class="font-bold text-indigo-900">DL 12760 (1975) · Ley 483 (2014) · Ley DD.RR. (1887) · DS 5143 (10 abr 2024)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 2: 1. QUÉ ES LA FORMA (HEXÁGONO CENTRAL + 4 FLUJOS)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="1. Qué es la forma (Art. 452 CC)">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-sky-700 font-bold text-[10px] uppercase tracking-wider block">DESARROLLO · NUMERAL 1</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="hexagon" class="w-5 h-5 text-sky-700"></i> 1. Qué es la forma: exteriorización, asimetría del Art. 452 y planos
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sky border px-2.5 py-0.5 rounded-full text-sky-950">Regla: Libertad · Excepción: Forma Exigida</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO HEXAGONAL CENTRAL CON 4 RAMAS EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 260" class="w-full h-full max-h-[268px]">
+                            <!-- Líneas animadas exactas desde el Hexágono (490, 130) a las 4 ramas -->
+                            <path d="M 405 95 C 350 62, 345 62, 315 62" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="320,57 310,62 320,67" fill="#0284c7"/>
+
+                            <path d="M 405 165 C 350 198, 345 198, 315 198" fill="none" stroke="#9333ea" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="320,193 310,198 320,203" fill="#9333ea"/>
+
+                            <path d="M 575 95 C 630 62, 635 62, 665 62" fill="none" stroke="#059669" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="660,57 670,62 660,67" fill="#059669"/>
+
+                            <path d="M 575 165 C 630 198, 635 198, 665 198" fill="none" stroke="#d97706" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="660,193 670,198 660,203" fill="#d97706"/>
+
+                            <!-- HEXÁGONO CENTRAL: ART. 452 CC LITERAL -->
+                            <polygon points="490,32 582,81 582,179 490,228 398,179 398,81" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/>
+                            <text x="490" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">ARTÍCULO 452 CC</text>
+                            <text x="490" y="96" text-anchor="middle" font-size="9.2" fill="#e2e8f0">1) Consentimiento</text>
+                            <text x="490" y="111" text-anchor="middle" font-size="9.2" fill="#e2e8f0">2) Objeto · 3) Causa</text>
+                            <line x1="425" y1="122" x2="555" y2="122" stroke="#60a5fa" stroke-dasharray="3 2"/>
+                            <text x="490" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4) LA FORMA</text>
+                            <text x="490" y="156" text-anchor="middle" font-size="8.8" font-style="italic" font-weight="700" fill="#99f6e4">«siempre que sea</text>
+                            <text x="490" y="169" text-anchor="middle" font-size="8.8" font-style="italic" font-weight="700" fill="#99f6e4">legalmente exigible»</text>
+                            <text x="490" y="191" text-anchor="middle" font-size="8" fill="#cbd5e1">Requisito condicional</text>
+
+                            <!-- Rama 1 (Arriba-Izq): Dos Sentidos -->
+                            <g class="hub-node">
+                                <rect x="6" y="8" width="304" height="110" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                                <text x="20" y="29" font-size="11" font-weight="800" fill="#0c4a6e">No existe acto sin forma (2 sentidos)</text>
+                                <text x="20" y="47" font-size="9.3" fill="#334155">• <tspan font-weight="700">Sentido amplio:</tspan> Todo modo de exteriorizar</text>
+                                <text x="20" y="61" font-size="9.3" fill="#334155">  la voluntad (palabra, gesto, conducta, papel).</text>
+                                <text x="20" y="79" font-size="9.3" fill="#334155">• <tspan font-weight="700" fill="#0369a1">Sentido estricto:</tspan> Modo determinado que la</text>
+                                <text x="20" y="93" font-size="9.3" fill="#334155">  ley impone bajo consecuencia jurídica.</text>
+                            </g>
+
+                            <!-- Rama 2 (Abajo-Izq): Regla de Libertad y Carga -->
+                            <g class="hub-node">
+                                <rect x="6" y="142" width="304" height="110" rx="12" fill="#f7f2fe" stroke="#9333ea" stroke-width="1.8"/>
+                                <text x="20" y="163" font-size="11" font-weight="800" fill="#581c87">Asimetría del Art. 452 (Política Legislativa)</text>
+                                <text x="20" y="181" font-size="9.3" fill="#334155">• 1, 2 y 3 son absolutos; la forma es condicional.</text>
+                                <text x="20" y="197" font-size="9.3" font-weight="700" fill="#6b21a8">• Regla: libertad de forma · Excepción: exigida.</text>
+                                <text x="20" y="213" font-size="9.3" fill="#334155">• Quien alega formalidad debe citar la norma;</text>
+                                <text x="20" y="227" font-size="9.3" fill="#334155">  ante el silencio de la ley, el acto vale.</text>
+                            </g>
+
+                            <!-- Rama 3 (Arriba-Der): Forma del Acto vs del Documento -->
+                            <g class="hub-node">
+                                <rect x="670" y="8" width="304" height="110" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="1.8"/>
+                                <text x="684" y="29" font-size="11" font-weight="800" fill="#065f46">Forma del Acto vs. Forma del Documento</text>
+                                <text x="684" y="47" font-size="9.3" fill="#334155">• <tspan font-weight="700">Del Acto (CC):</tspan> Si falta cuando es requisito</text>
+                                <text x="684" y="61" font-size="9.3" fill="#334155">  de validez, el negocio no llega a formarse.</text>
+                                <text x="684" y="79" font-size="9.3" fill="#334155">• <tspan font-weight="700" fill="#047857">Del Documento (Ley 483 Arts. 53–56, 82):</tspan></text>
+                                <text x="684" y="93" font-size="9.3" fill="#334155">  Encabezamiento, cuerpo, conclusión (plano inst.).</text>
+                            </g>
+
+                            <!-- Rama 4 (Abajo-Der): Forma vs Soporte (Art. 3.4 Ley 483) -->
+                            <g class="hub-node">
+                                <rect x="670" y="142" width="304" height="110" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="684" y="163" font-size="11" font-weight="800" fill="#92400e">Forma ≠ Soporte (Art. 3 num. 4 Ley 483)</text>
+                                <text x="684" y="181" font-size="9.3" fill="#334155">• Escritura: materialización escrita de actos</text>
+                                <text x="684" y="196" font-size="9.3" font-weight="700" fill="#b45309">  «con independencia del soporte utilizado»</text>
+                                <text x="684" y="211" font-size="9.3" fill="#334155">  para fijación, almacenamiento o archivo.</text>
+                                <text x="684" y="229" font-size="9.3" fill="#334155">• Exigencia sobre el modo, no sobre el papel.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Pregunta detonante:</strong> El artículo 452 numeral 4 somete la forma a ser «legalmente exigible». ¿Podría un decreto supremo convertir en formal un acto que el Código Civil dejó libre?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 3: 2. PARA QUÉ SIRVE LA FORMA (PÉNDULO HISTÓRICO + NÚCLEO DE 4 FUNCIONES)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="2. Para qué sirve la forma">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-teal-700 font-bold text-[10px] uppercase tracking-wider block">DESARROLLO · NUMERAL 2</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-5 h-5 text-teal-700"></i> 2. Para qué sirve la forma: evolución histórica y cuatro funciones
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-coral border px-2.5 py-0.5 rounded-full text-rose-900">Costo del exceso: informalidad</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- Flujo Superior: Péndulo Histórico (Roma -> S. XIX -> S. XX -> Bolivia) -->
+                    <div class="anim-item delay-1 shrink-0">
+                        <svg viewBox="0 0 980 48" class="w-full h-11">
+                            <line x1="218" y1="24" x2="258" y2="24" stroke="#64748b" stroke-width="2" class="flow-line-fast"/>
+                            <polygon points="253,19 263,24 253,29" fill="#64748b"/>
+                            <line x1="478" y1="24" x2="518" y2="24" stroke="#0f766e" stroke-width="2" class="flow-line-fast"/>
+                            <polygon points="513,19 523,24 513,29" fill="#0f766e"/>
+                            <line x1="738" y1="24" x2="774" y2="24" stroke="#d97706" stroke-width="2" class="flow-line-fast"/>
+                            <polygon points="769,19 779,24 769,29" fill="#d97706"/>
+
+                            <rect x="4" y="4" width="214" height="40" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+                            <text x="111" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">Derecho Romano</text>
+                            <text x="111" y="35" text-anchor="middle" font-size="8.5" fill="#475569">Ritual oral = prueba viviente</text>
+
+                            <rect x="263" y="4" width="215" height="40" rx="10" fill="#eef7fd" stroke="#0284c7"/>
+                            <text x="370" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">Codificación S. XIX (CC 1975)</text>
+                            <text x="370" y="35" text-anchor="middle" font-size="8.5" fill="#475569">Consensualismo · Cód. Ital. 1942</text>
+
+                            <rect x="523" y="4" width="215" height="40" rx="10" fill="#ecf9f8" stroke="#0f766e"/>
+                            <text x="630" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#115e59">Neoformalismo S. XX</text>
+                            <text x="630" y="35" text-anchor="middle" font-size="8.5" fill="#475569">Protección a parte débil (vivienda/crédito)</text>
+
+                            <rect x="779" y="4" width="197" height="40" rx="10" fill="#fef9e8" stroke="#d97706"/>
+                            <text x="877" y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Bolivia (1858 → 1975 → 483)</text>
+                            <text x="877" y="35" text-anchor="middle" font-size="8.5" fill="#475569">CC exige; Ley 483 dice cómo</text>
+                        </svg>
+                    </div>
+
+                    <!-- NÚCLEO RADIAL DE LAS 4 FUNCIONES EN SVG UNIFICADO -->
+                    <div class="anim-item delay-2 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 210" class="w-full h-full max-h-[215px]">
+                            <!-- 4 Curvas animadas desde el núcleo (490, 105) -->
+                            <path d="M 415 80 C 360 48, 350 48, 315 48" fill="none" stroke="#d97706" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="320,43 310,48 320,53" fill="#d97706"/>
+
+                            <path d="M 415 130 C 360 162, 350 162, 315 162" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="320,157 310,162 320,167" fill="#0284c7"/>
+
+                            <path d="M 565 80 C 620 48, 630 48, 665 48" fill="none" stroke="#e11d48" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="660,43 670,48 660,53" fill="#e11d48"/>
+
+                            <path d="M 565 130 C 620 162, 630 162, 665 162" fill="none" stroke="#059669" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="660,157 670,162 660,167" fill="#059669"/>
+
+                            <!-- Núcleo Central -->
+                            <circle cx="490" cy="105" r="76" fill="#ecf9f8" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" class="core-ring"/>
+                            <circle cx="490" cy="105" r="64" fill="#0f766e" stroke="#ffffff" stroke-width="3"/>
+                            <text x="490" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#fde68a">4 FUNCIONES</text>
+                            <text x="490" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">DE LA FORMA</text>
+                            <text x="490" y="128" text-anchor="middle" font-size="8" fill="#ccfbf1">No confundir efectos</text>
+
+                            <!-- Función 1: Reflexión -->
+                            <g class="hub-node">
+                                <rect x="6" y="6" width="304" height="86" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="20" y="27" font-size="11" font-weight="800" fill="#92400e">1. Función de Reflexión</text>
+                                <text x="20" y="45" font-size="9.3" fill="#334155">• Obliga a detenerse y tomar conciencia</text>
+                                <text x="20" y="60" font-size="9.3" fill="#334155">  del alcance de actos gravosos (ej. donación).</text>
+                                <text x="20" y="78" font-size="9" font-weight="700" fill="#b45309">Protege frente a la irreflexión.</text>
+                            </g>
+
+                            <!-- Función 2: Probatoria -->
+                            <g class="hub-node">
+                                <rect x="6" y="118" width="304" height="86" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                                <text x="20" y="139" font-size="11" font-weight="800" fill="#0c4a6e">2. Función Probatoria (Hacia ADENTRO)</text>
+                                <text x="20" y="157" font-size="9.3" fill="#334155">• Beneficia a quienes celebraron el acto.</text>
+                                <text x="20" y="172" font-size="9.3" fill="#334155">• Evita depender de testigos y presunciones.</text>
+                                <text x="20" y="190" font-size="9" font-weight="700" fill="#0369a1">Probado entre partes ≠ conocido por terceros.</text>
+                            </g>
+
+                            <!-- Función 3: Publicidad -->
+                            <g class="hub-node">
+                                <rect x="670" y="6" width="304" height="86" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+                                <text x="684" y="27" font-size="11" font-weight="800" fill="#9f1239">3. Función de Publicidad (Hacia AFUERA)</text>
+                                <text x="684" y="45" font-size="9.3" fill="#334155">• Beneficia a terceros ajenos al contrato.</text>
+                                <text x="684" y="60" font-size="9.3" fill="#334155">• Permite conocer el acto antes de contratar.</text>
+                                <text x="684" y="78" font-size="9" font-weight="700" fill="#be123c">Decide la oponibilidad inmobiliaria.</text>
+                            </g>
+
+                            <!-- Función 4: Control de Legalidad -->
+                            <g class="hub-node">
+                                <rect x="670" y="118" width="304" height="86" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2.2"/>
+                                <text x="684" y="139" font-size="11" font-weight="800" fill="#065f46">4. Control de Legalidad (Art. 2.II Ley 483)</text>
+                                <text x="684" y="157" font-size="9.3" fill="#334155">• Seguridad jurídica preventiva: el notario</text>
+                                <text x="684" y="172" font-size="9.3" fill="#334155">  verifica legalidad para evitar litigio futuro.</text>
+                                <text x="684" y="190" font-size="9" font-weight="700" fill="#047857">Forma solemne y función notarial = 2 caras.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-3 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Pregunta detonante:</strong> Si la función principal de la forma solemne es el control notarial de legalidad, ¿cómo se explica que el Código Civil haya dejado fuera a la compraventa de inmuebles?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 4: 3. CUÁNDO LA LEY EXIGE FORMA (NÚCLEO DE 3 ESCALONES · ARTS. 491 Y 492)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="3. Cuándo la ley exige una forma (Arts. 491 y 492)">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-indigo-700 font-bold text-[10px] uppercase tracking-wider block">DESARROLLO · NUMERAL 3</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-indigo-700"></i> 3. Cuándo la ley exige una forma: los tres escalones del Código Civil
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-indigo border px-2.5 py-0.5 rounded-full text-indigo-950">Arts. 491 y 492 CC · Art. 52 Ley 483</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO EN ABANICO DE 3 ESCALONES DESDE UN NÚCLEO IZQUIERDO/CENTRAL EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 265" class="w-full h-full max-h-[272px]">
+                            <!-- Conectores animados desde el Núcleo (135, 132) a los 3 Escalones -->
+                            <path d="M 218 102 C 265 44, 280 44, 316 44" fill="none" stroke="#64748b" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="311,39 321,44 311,49" fill="#64748b"/>
+
+                            <path d="M 225 132 L 316 132" fill="none" stroke="#0284c7" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="311,127 321,132 311,137" fill="#0284c7"/>
+
+                            <path d="M 218 162 C 265 215, 280 215, 316 215" fill="none" stroke="#4f46e5" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="311,210 321,215 311,220" fill="#4f46e5"/>
+
+                            <!-- Núcleo Izquierdo: Sistema de 3 Categorías -->
+                            <circle cx="122" cy="132" r="96" fill="#f1f5fe" stroke="#4f46e5" stroke-width="2" stroke-dasharray="6 4" class="core-ring"/>
+                            <circle cx="122" cy="132" r="82" fill="#1e293b" stroke="#ffffff" stroke-width="3"/>
+                            <text x="122" y="106" text-anchor="middle" font-size="10" font-weight="800" fill="#fde68a">CÓDIGO CIVIL</text>
+                            <text x="122" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">3 NIVELES</text>
+                            <text x="122" y="144" text-anchor="middle" font-size="8.8" fill="#cbd5e1">No solo formal</text>
+                            <text x="122" y="157" text-anchor="middle" font-size="8.8" fill="#cbd5e1">vs. no formal</text>
+                            <text x="122" y="176" text-anchor="middle" font-size="8" font-weight="700" fill="#99f6e4">Costumbre ≠ Ley</text>
+
+                            <!-- Escalón 1: Libertad de Forma -->
+                            <g class="hub-node">
+                                <rect x="322" y="8" width="650" height="68" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+                                <rect x="322" y="8" width="128" height="68" rx="12" fill="#64748b"/>
+                                <text x="386" y="38" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">ESCALÓN 1</text>
+                                <text x="386" y="54" text-anchor="middle" font-size="9" fill="#e2e8f0">Regla General</text>
+                                <text x="466" y="31" font-size="11" font-weight="800" fill="#1e293b">Actos de Libertad de Forma (Art. 452.4 CC)</text>
+                                <text x="466" y="49" font-size="9.5" fill="#475569">• Cualquier modo de exteriorización vale (ej.: compraventa de inmuebles, donación manual).</text>
+                                <text x="466" y="64" font-size="9.2" font-weight="700" fill="#334155">• Que algo se haga habitualmente en escritura pública NO prueba que la ley lo exija.</text>
+                            </g>
+
+                            <!-- Escalón 2: Art. 492 (Escrito Público o Privado) -->
+                            <g class="hub-node">
+                                <rect x="322" y="88" width="650" height="78" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="2"/>
+                                <rect x="322" y="88" width="128" height="78" rx="12" fill="#0284c7"/>
+                                <text x="386" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">ESCALÓN 2</text>
+                                <text x="386" y="138" text-anchor="middle" font-size="9" fill="#bae6fd">Art. 492 CC</text>
+                                <text x="466" y="109" font-size="11" font-weight="800" fill="#0c4a6e">Por Escrito: Documento Público o Privado (a elección)</text>
+                                <text x="466" y="127" font-size="9.5" font-style="italic" fill="#334155">«Deben celebrarse por documento público o privado los contratos de:</text>
+                                <text x="466" y="142" font-size="9.5" font-weight="700" fill="#0369a1">sociedad · transacción · derechos de superficie y a construir · y demás señalados por ley.»</text>
+                                <text x="466" y="157" font-size="9" fill="#475569">• Escalón intermedio indispensable para no clasificar mal estos contratos.</text>
+                            </g>
+
+                            <!-- Escalón 3: Art. 491 (Documento Público) -->
+                            <g class="hub-node">
+                                <rect x="322" y="178" width="650" height="82" rx="12" fill="#f1f5fe" stroke="#4f46e5" stroke-width="2.2"/>
+                                <rect x="322" y="178" width="128" height="82" rx="12" fill="#312e81"/>
+                                <text x="386" y="212" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde68a">ESCALÓN 3</text>
+                                <text x="386" y="228" text-anchor="middle" font-size="9" fill="#c7d2fe">Art. 491 CC</text>
+                                <text x="466" y="198" font-size="11" font-weight="800" fill="#1e3a8a">Documento Público Imperativo («Deben celebrarse» · Art. 1287 CC)</text>
+                                <text x="466" y="215" font-size="9.4" font-weight="700" fill="#312e81">1) Donación (salvo manual) · 2) Hipoteca voluntaria · 3) Anticresis · 4) Subrogación deudor · 5) Ley especial (ej. testamento).</text>
+                                <text x="466" y="232" font-size="9.2" fill="#334155">• Criterio: despojo sin contraprestación o gravámenes duraderos frente a terceros (no es por monto ni complejidad).</text>
+                                <text x="466" y="248" font-size="9.2" font-weight="700" fill="#4338ca">• Art. 52 Ley 483: matriz incorporada al protocolo + lectura íntegra obligatoria.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Pregunta detonante:</strong> El Art. 491 exige documento público para la anticresis (poco frecuente) y no para la compraventa de inmuebles. ¿Hay un criterio defendible o un desajuste corregido por la práctica?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 5: 4. ABSOLUTOS Y RELATIVOS (DIAMANTE CENTRAL + 4 FLUJOS)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="4. Actos formales absolutos y relativos (Arts. 493 y 549.1)">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-rose-700 font-bold text-[10px] uppercase tracking-wider block">DESARROLLO · NUMERAL 4</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="diamond" class="w-5 h-5 text-rose-700"></i> 4. Actos formales absolutos y actos formales relativos
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-coral border px-2.5 py-0.5 rounded-full text-rose-900">Arts. 493 y 549 num. 1 CC</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO DIAMANTE CENTRAL CON 4 RAMAS EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 262" class="w-full h-full max-h-[268px]">
+                            <!-- 4 Curvas animadas desde el Diamante (490, 130) -->
+                            <path d="M 416 98 C 360 62, 345 62, 322 62" fill="none" stroke="#e11d48" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="327,57 317,62 327,67" fill="#e11d48"/>
+
+                            <path d="M 564 98 C 620 62, 635 62, 658 62" fill="none" stroke="#059669" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="653,57 663,62 653,67" fill="#059669"/>
+
+                            <path d="M 416 162 C 360 198, 345 198, 322 198" fill="none" stroke="#9333ea" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="327,193 317,198 327,203" fill="#9333ea"/>
+
+                            <path d="M 564 162 C 620 198, 635 198, 658 198" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="653,193 663,198 653,203" fill="#0284c7"/>
+
+                            <!-- DIAMANTE CENTRAL (Art. 493.I + 549.1 CC) -->
+                            <polygon points="490,26 594,130 490,234 386,130" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+                            <text x="490" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">ART. 493.I CC</text>
+                            <text x="490" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">«no asume validez</text>
+                            <text x="490" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">sino mediante</text>
+                            <text x="490" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">dicha forma,</text>
+                            <text x="490" y="158" text-anchor="middle" font-size="8.8" font-weight="800" fill="#99f6e4">salvo otra ley»</text>
+                            <text x="490" y="178" text-anchor="middle" font-size="8.2" fill="#cbd5e1">+ Art. 549 num. 1 CC</text>
+
+                            <!-- Rama 1 (Arriba-Izq): Acto Formal Absoluto -->
+                            <g class="hub-node">
+                                <rect x="6" y="8" width="310" height="110" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                                <text x="20" y="29" font-size="11" font-weight="800" fill="#9f1239">Formales Absolutos (Ad Substantiam)</text>
+                                <text x="20" y="47" font-size="9.3" fill="#334155">• Forma como <tspan font-weight="700">requisito de validez</tspan> (549.1).</text>
+                                <text x="20" y="62" font-size="9.3" fill="#334155">• Su omisión produce <tspan font-weight="700" fill="#be123c">nulidad insubsanable</tspan>.</text>
+                                <text x="20" y="80" font-size="9.2" font-weight="700" fill="#881337">• Patrón: Anticresis (491.3 → 493.I → 549.1).</text>
+                                <text x="20" y="96" font-size="9" fill="#334155">  Sala Civil TSJ: en doc. privado NO hay anticresis.</text>
+                            </g>
+
+                            <!-- Rama 2 (Arriba-Der): Acto Formal Relativo -->
+                            <g class="hub-node">
+                                <rect x="664" y="8" width="310" height="110" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                                <text x="678" y="29" font-size="11" font-weight="800" fill="#065f46">Formales Relativos (Ad Probationem)</text>
+                                <text x="678" y="47" font-size="9.3" fill="#334155">• Entra por la reserva «salvo otra disposición».</text>
+                                <text x="678" y="62" font-size="9.3" fill="#334155">• Finalidad distinta de validez: <tspan font-weight="700">prueba o</tspan></text>
+                                <text x="678" y="77" font-size="9.3" font-weight="700" fill="#047857">  publicidad / oponibilidad</text><text x="802" y="77" font-size="9.3" fill="#334155"> frente a terceros.</text>
+                                <text x="678" y="96" font-size="9.2" font-weight="700" fill="#065f46">• Si falta: el acto EXISTE y VALE entre partes.</text>
+                            </g>
+
+                            <!-- Rama 3 (Abajo-Izq): Forma Convencional (Art. 493.II) -->
+                            <g class="hub-node">
+                                <rect x="6" y="142" width="310" height="110" rx="12" fill="#f7f2fe" stroke="#9333ea" stroke-width="1.8"/>
+                                <text x="20" y="163" font-size="11" font-weight="800" fill="#581c87">Solemnidad Pactada (Art. 493 Par. II)</text>
+                                <text x="20" y="181" font-size="9.3" fill="#334155">• Las partes pueden pactar que el contrato</text>
+                                <text x="20" y="196" font-size="9.3" fill="#334155">  solo vale al elevarse a escritura pública.</text>
+                                <text x="20" y="213" font-size="9.3" fill="#334155">• Borradores y pagos previos no perfeccionan.</text>
+                                <text x="20" y="230" font-size="9" font-weight="700" fill="#6b21a8">• Límite: acuerdo posterior tácito puede dejarla sin efecto.</text>
+                            </g>
+
+                            <!-- Rama 4 (Abajo-Der): Método de 3 Pasos -->
+                            <g class="hub-node">
+                                <rect x="664" y="142" width="310" height="110" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                                <text x="678" y="163" font-size="11" font-weight="800" fill="#0c4a6e">Método para Distinguir (3 Reglas)</text>
+                                <text x="678" y="181" font-size="9.3" fill="#334155">• <tspan font-weight="700">1. Sanción:</tspan> «no vale/nulo» vs. «se acreditará».</text>
+                                <text x="678" y="198" font-size="9.3" fill="#334155">• <tspan font-weight="700">2. Protegido:</tspan> parte que se obliga (validez)</text>
+                                <text x="678" y="212" font-size="9.3" fill="#334155">  vs. terceros (publicidad).</text>
+                                <text x="678" y="230" font-size="9.3" fill="#334155">• <tspan font-weight="700" fill="#0369a1">3. Subsanación:</tspan> incompatible con nulidad esencial.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Pregunta detonante:</strong> Dos partes ejecutan una anticresis en documento privado durante cinco años y el acreedor percibe frutos. Al declararse la nulidad insubsanable, ¿con qué título los percibió y qué ocurre con ellos?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 6: 5. CASO DON MARIO · COMPRAVENTA DE INMUEBLES (FLUJO CENTRAL)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="5. Un caso para decidir: la compraventa de inmuebles">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-amber-700 font-bold text-[10px] uppercase tracking-wider block">DESARROLLO · NUMERAL 5 · APLICACIÓN PRÁCTICA</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="home" class="w-5 h-5 text-amber-700"></i> 5. Un caso para decidir: la compraventa de inmuebles (Caso Don Mario)
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-sand border px-2.5 py-0.5 rounded-full text-amber-950">2019 (Doc. Privado) vs. 2024 (Folio Real)</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO RADIAL DE RESOLUCIÓN DEL CASO EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 262" class="w-full h-full max-h-[268px]">
+                            <!-- 4 Curvas animadas desde el Núcleo Caso Don Mario (490, 130) -->
+                            <path d="M 408 102 C 350 62, 345 62, 320 62" fill="none" stroke="#059669" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="325,57 315,62 325,67" fill="#059669"/>
+
+                            <path d="M 572 102 C 630 62, 635 62, 660 62" fill="none" stroke="#e11d48" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="655,57 665,62 655,67" fill="#e11d48"/>
+
+                            <path d="M 408 158 C 350 198, 345 198, 320 198" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="325,193 315,198 325,203" fill="#0284c7"/>
+
+                            <path d="M 572 158 C 630 198, 635 198, 660 198" fill="none" stroke="#d97706" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="655,193 665,198 655,203" fill="#d97706"/>
+
+                            <!-- NÚCLEO CENTRAL DEL CASO -->
+                            <circle cx="490" cy="130" r="88" fill="#fef9e8" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" class="core-ring"/>
+                            <circle cx="490" cy="130" r="76" fill="#0f4c81" stroke="#ffffff" stroke-width="3"/>
+                            <text x="490" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">CASO DON MARIO</text>
+                            <text x="490" y="114" text-anchor="middle" font-size="9" fill="#e2e8f0">2019: Doc. privado +</text>
+                            <text x="490" y="127" text-anchor="middle" font-size="9" fill="#e2e8f0">muro + 5 años posesión</text>
+                            <line x1="434" y1="136" x2="546" y2="136" stroke="#60a5fa" stroke-dasharray="3 2"/>
+                            <text x="490" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#fecdd3">2024: Sociedad inscribe</text>
+                            <text x="490" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#fecdd3">escritura en DD.RR.</text>
+
+                            <!-- Rama 1 (Arriba-Izq): Validez y Prueba -->
+                            <g class="hub-node">
+                                <rect x="6" y="8" width="308" height="110" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2"/>
+                                <text x="20" y="29" font-size="11" font-weight="800" fill="#065f46">1. Validez y Propiedad (Consentimiento)</text>
+                                <text x="20" y="47" font-size="9.3" fill="#334155">• No está en Arts. 491 ni 492 → libertad (452.4).</text>
+                                <text x="20" y="62" font-size="9.3" font-weight="700" fill="#047857">• Art. 521 CC: Es dueño desde agosto 2019.</text>
+                                <text x="20" y="78" font-size="9.3" fill="#334155">• Art. 1297 CC: Firmas reconocidas = fuerza</text>
+                                <text x="20" y="93" font-size="9.3" fill="#334155">  probatoria de documento público entre partes.</text>
+                            </g>
+
+                            <!-- Rama 2 (Arriba-Der): Oponibilidad Registral -->
+                            <g class="hub-node">
+                                <rect x="666" y="8" width="308" height="110" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+                                <text x="680" y="29" font-size="11" font-weight="800" fill="#9f1239">2. Oponibilidad (Arts. 1538 y 1540 CC)</text>
+                                <text x="680" y="47" font-size="9.3" fill="#334155">• Ley DD.RR. 1887 + DS 5143 (10 abr 2024).</text>
+                                <text x="680" y="62" font-size="9.3" fill="#334155">• Sin registro, frente a terceros su título no existe.</text>
+                                <text x="680" y="80" font-size="9.2" font-weight="800" fill="#be123c">• Naturaleza mixta: NO formal en validez,</text>
+                                <text x="680" y="95" font-size="9.2" font-weight="800" fill="#be123c">  FORMAL RELATIVO en oponibilidad.</text>
+                            </g>
+
+                            <!-- Rama 3 (Abajo-Izq): Defensa y Buena Fe -->
+                            <g class="hub-node">
+                                <rect x="6" y="142" width="308" height="110" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                                <text x="20" y="163" font-size="11" font-weight="800" fill="#0c4a6e">3. Estrategia y Buena Fe del 2º Adquirente</text>
+                                <text x="20" y="181" font-size="9.3" fill="#334155">• Atacar la <tspan font-weight="700">segunda venta y el asiento</tspan></text>
+                                <text x="20" y="196" font-size="9.3" fill="#334155">  (vendieron cosa ya ajena desde 2019).</text>
+                                <text x="20" y="213" font-size="9.3" font-weight="700" fill="#0369a1">• Posesión pública (5 años + muro + precio</text>
+                                <text x="20" y="228" font-size="9.3" fill="#334155">  bajo) = prueba clave contra la buena fe.</text>
+                            </g>
+
+                            <!-- Rama 4 (Abajo-Der): Experimento de Control -->
+                            <g class="hub-node">
+                                <rect x="666" y="142" width="308" height="110" rx="12" fill="#fef9e8" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="680" y="163" font-size="11" font-weight="800" fill="#92400e">4. ¿Y si el papel fuera una ANTICRESIS?</text>
+                                <text x="680" y="181" font-size="9.3" fill="#334155">• Mismo papel, mismo notario, mismos 5 años.</text>
+                                <text x="680" y="198" font-size="9.3" font-weight="800" fill="#b45309">• Resultado radicalmente opuesto:</text>
+                                <text x="680" y="214" font-size="9.3" fill="#334155">  No falta oponibilidad: <tspan font-weight="700">NO tiene derecho alguno</tspan></text>
+                                <text x="680" y="229" font-size="9.3" fill="#334155">  (Nulidad radical: Arts. 491.3, 493.I y 549.1).</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="anim-item delay-2 debate-ribbon text-[10px] shrink-0">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span><strong>Pregunta detonante:</strong> Si don Mario demandara, ¿qué debería pedir exactamente? ¿Cambiaría su respuesta si se acreditara que la sociedad conocía la venta anterior y la posesión de don Mario?</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 DIAPOSITIVA 7: CONCLUSIÓN · CIERRE INTEGRAL DEL MÓDULO 6 (CONVERGENCIA)
+            ========================================================== -->
+            <section class="slide flex-col px-6 py-4 max-w-7xl mx-auto w-full h-full" data-title="Conclusión · Cierre del Módulo 6">
+                <div class="flex items-center justify-between mb-1.5 shrink-0 border-b border-slate-200 pb-1">
+                    <div>
+                        <span class="text-emerald-700 font-bold text-[10px] uppercase tracking-wider block">Conclusión · Integración de las 3 Clases del Módulo 6</span>
+                        <h2 class="text-lg md:text-xl font-bold text-slate-800 font-serif-title flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-amber-600"></i> CONCLUSIÓN: PRIMERO LA FORMA, DESPUÉS LA FE PÚBLICA
+                        </h2>
+                    </div>
+                    <span class="text-[10px] font-bold pastel-mint border px-2.5 py-0.5 rounded-full text-emerald-950">Art. 1287 CC · Art. 19 inc. l) Ley 483</span>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-between gap-2 overflow-hidden">
+                    <!-- FLUJO DE CONVERGENCIA DEL MÓDULO ENTERO EN SVG UNIFICADO -->
+                    <div class="anim-item delay-1 flex-1 flex items-center justify-center min-h-0">
+                        <svg viewBox="0 0 980 245" class="w-full h-full max-h-[252px]">
+                            <!-- 3 Flujos convergentes desde la izquierda hacia el Núcleo Art. 1287 CC -->
+                            <path d="M 328 45 C 385 45, 390 100, 434 115" fill="none" stroke="#0284c7" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="428,118 439,117 432,109" fill="#0284c7"/>
+
+                            <path d="M 328 122 L 428 122" fill="none" stroke="#9333ea" stroke-width="2.5" class="flow-line-fast"/>
+                            <polygon points="423,117 433,122 423,127" fill="#9333ea"/>
+
+                            <path d="M 328 198 C 385 198, 390 144, 434 130" fill="none" stroke="#059669" stroke-width="2.8" class="flow-line-fast"/>
+                            <polygon points="432,136 439,128 428,127" fill="#059669"/>
+
+                            <!-- Conector del Núcleo hacia la Regla Disciplinaria (Derecha) -->
+                            <line x1="604" y1="122" x2="658" y2="122" stroke="#e11d48" stroke-width="3" class="flow-line-fast"/>
+                            <polygon points="653,116 663,122 653,128" fill="#e11d48"/>
+
+                            <!-- Clase 1 -->
+                            <g class="hub-node">
+                                <rect x="6" y="10" width="322" height="68" rx="12" fill="#eef7fd" stroke="#0284c7" stroke-width="1.8"/>
+                                <text x="20" y="31" font-size="11" font-weight="800" fill="#0c4a6e">Clase 1 · Principios (Ley 483)</text>
+                                <text x="20" y="48" font-size="9.3" fill="#334155">Los principios técnicamente notariales ocupan</text>
+                                <text x="20" y="63" font-size="9.3" fill="#334155">los rangos más bajos (Art. 3, DS 2189), rescatados por 105.o.</text>
+                            </g>
+
+                            <!-- Clase 2 -->
+                            <g class="hub-node">
+                                <rect x="6" y="88" width="322" height="68" rx="12" fill="#f7f2fe" stroke="#9333ea" stroke-width="1.8"/>
+                                <text x="20" y="109" font-size="11" font-weight="800" fill="#581c87">Clase 2 · Fe Pública (Presunción)</text>
+                                <text x="20" y="126" font-size="9.3" fill="#334155">Presunción legal de autenticidad (no verdad),</text>
+                                <text x="20" y="141" font-size="9.3" fill="#334155">destruible solo por sentencia ejecutoriada (Art. 82).</text>
+                            </g>
+
+                            <!-- Clase 3 -->
+                            <g class="hub-node">
+                                <rect x="6" y="166" width="322" height="68" rx="12" fill="#edf9f2" stroke="#059669" stroke-width="2.2"/>
+                                <text x="20" y="187" font-size="11" font-weight="800" fill="#065f46">Clase 3 · La Forma (El Vehículo)</text>
+                                <text x="20" y="204" font-size="9.3" fill="#334155">Define validez (452, 491, 493, 549.1), prueba (1297)</text>
+                                <text x="20" y="219" font-size="9.3" fill="#334155">y oponibilidad registral (1538 CC · DS 5143).</text>
+                            </g>
+
+                            <!-- NÚCLEO CENTRAL: SECUENCIA DEL ART. 1287 CC -->
+                            <circle cx="518" cy="122" r="90" fill="#fef9e8" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" class="core-ring"/>
+                            <circle cx="518" cy="122" r="78" fill="#1e293b" stroke="#ffffff" stroke-width="3"/>
+                            <text x="518" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde68a">ARTÍCULO 1287 CC</text>
+                            <text x="518" y="108" text-anchor="middle" font-size="10.5" font-weight="800" fill="#99f6e4">1º SOLEMNIDADES</text>
+                            <text x="518" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">2º FE PÚBLICA</text>
+                            <line x1="464" y1="134" x2="572" y2="134" stroke="#64748b"/>
+                            <text x="518" y="150" text-anchor="middle" font-size="8.6" fill="#e2e8f0">La fe pública NO</text>
+                            <text x="518" y="163" text-anchor="middle" font-size="8.6" fill="#e2e8f0">suple a la forma;</text>
+                            <text x="518" y="176" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fde68a">se deposita sobre ella.</text>
+
+                            <!-- CONSECUENCIA DISCIPLINARIA: ART. 19 INC. l) LEY 483 -->
+                            <g class="hub-node">
+                                <rect x="664" y="24" width="310" height="196" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>
+                                <text x="680" y="48" font-size="11.5" font-weight="800" fill="#9f1239">Art. 19 inc. l) Ley N.º 483</text>
+                                <text x="680" y="66" font-size="9.5" font-weight="700" fill="#be123c">Límite al Reconocimiento de Firmas</text>
+                                <text x="680" y="88" font-size="9.5" fill="#334155">Faculta a dar fe de firmas únicamente</text>
+                                <text x="680" y="103" font-size="9.5" font-weight="800" fill="#881337">«para los que la ley no exija escritura</text>
+                                <text x="680" y="118" font-size="9.5" font-weight="800" fill="#881337">pública u otra forma especial».</text>
+                                <rect x="678" y="134" width="282" height="72" rx="8" fill="#ffffff" stroke="#fecdd3"/>
+                                <text x="690" y="153" font-size="9.3" font-weight="800" fill="#9f1239">Ejemplo Crítico:</text>
+                                <text x="690" y="169" font-size="9.1" fill="#334155">El notario que reconoce firmas en una</text>
+                                <text x="690" y="183" font-size="9.1" fill="#334155">anticresis actúa <tspan font-weight="700">fuera de su atribución</tspan>,</text>
+                                <text x="690" y="197" font-size="9.1" font-weight="700" fill="#be123c">con responsabilidad disciplinaria.</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Mensaje de Cierre del Módulo -->
+                    <div class="anim-item delay-2 bg-slate-900 text-white rounded-xl px-5 py-2.5 text-center text-[10.5px] shrink-0">
+                        <strong>Cierre del Módulo 6:</strong> La forma no es un trámite: decide quién es propietario frente a terceros, si un contrato nació o no, y qué puede hacer un notario. Esa es la diferencia entre <em>tramitar</em> y <strong>ejercer la profesión</strong>.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Barra de Controles Inferior -->
+    <div id="controls-bar" class="mt-3 flex items-center gap-4 z-50">
+        <button onclick="prevSlide()" id="btn-prev" class="px-4 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Anterior
+        </button>
+        <div class="text-[11px] text-slate-600 flex items-center font-medium">
+            Teclado: ← / → o Espacio
+            <span class="text-indigo-900 ml-2 hidden sm:inline font-semibold">| Mueva el ratón para Láser</span>
+        </div>
+        <button onclick="nextSlide()" id="btn-next" class="px-4 py-1.5 bg-indigo-950 hover:bg-indigo-900 text-white rounded-lg text-xs font-medium shadow flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Siguiente <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Puntero Láser interactivo sobre el escenario
+        const laser = document.getElementById('laser-pointer');
+        const stage = document.getElementById('presentation-stage');
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (inside) {
+                laser.style.opacity = '1';
+                laser.style.left = e.clientX + 'px';
+                laser.style.top = e.clientY + 'px';
+            } else {
+                laser.style.opacity = '0';
+            }
+        });
+
+        // Navegación entre diapositivas
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress-bar');
+        const slideCounter = document.getElementById('slide-counter');
+        const topSlideTitle = document.getElementById('top-slide-title');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function updateUI() {
+            const progress = totalSlides > 1 ? (currentSlide / (totalSlides - 1)) * 100 : 100;
+            progressBar.style.width = `${progress}%`;
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            topSlideTitle.textContent = slides[currentSlide].getAttribute('data-title') || '';
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function showSlide(newIndex) {
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = newIndex;
+                void slides[currentSlide].offsetWidth;
+                slides[currentSlide].classList.add('active');
+                updateUI();
+            }
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        function toggleFullscreen() {
+            const icon = document.getElementById('fullscreen-icon');
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'minimize');
+            } else {
+                document.exitFullscreen().catch(() => {});
+                icon.setAttribute('data-lucide', 'maximize');
+            }
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>
